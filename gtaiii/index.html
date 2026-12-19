@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   
-  <!-- PWA setup for iOS (without Safari bar) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="GTA III">
@@ -16,11 +15,7 @@
   
   <title>GTA III</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
       width: 100%;
       height: 100%;
@@ -30,13 +25,19 @@
       inset: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+    .game-container {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
     iframe {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      width: 112vw;
+      height: 130vh;
+      top: -6vh;
+      left: -6vw;
       border: none;
-      display: block;
     }
 
     /* Rotate device overlay */
@@ -74,7 +75,6 @@
       opacity: 0.9;
     }
 
-    /* Show only in portrait mode */
     @media screen and (orientation: portrait) {
       #rotate-overlay {
         display: flex;
@@ -84,18 +84,18 @@
 </head>
 <body>
 
-  <!-- Rotate prompt -->
   <div id="rotate-overlay">
     <div class="phone-icon"></div>
     <p>Please rotate your phone to landscape to play the game</p>
   </div>
 
-  <!-- Game -->
-  <iframe 
-    src="https://iii.quenq.com" 
-    allow="accelerometer; autoplay; bluetooth; camera; clipboard-read; clipboard-write; cross-origin-isolated; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; local-fonts; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; window-management; xr-spatial-tracking; keyboard-map" 
-    allowfullscreen="true">
-  </iframe>
+  <div class="game-container">
+    <iframe 
+      src="https://quenq.com/apps/gta-3/" 
+      allow="fullscreen; autoplay; gamepad; cross-origin-isolated" 
+      allowfullscreen>
+    </iframe>
+  </div>
 
 </body>
 </html>
