@@ -1,6 +1,6 @@
 {
-  "name": "GTA 3 Mobile",
-  "short_name": "GTA 3",
+  "name": "GTA III Mobile",
+  "short_name": "GTA III",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "landscape",
