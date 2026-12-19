@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>Game Hub</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0d0d0d;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px 16px;
+      text-align: center;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-bottom: 24px;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+    #games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .game-card {
+      background-color: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .game-card:hover,
+    .game-card:active {
+      transform: translateY(-4px);
+      border-color: #4caf50;
+    }
+    .game-card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 20px;
+      object-fit: cover;
+      background-color: #2a2a2a;
+    }
+    .game-card span {
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+    .status-msg {
+      grid-column: 1 / -1;
+      color: #9e9e9e;
+      font-size: 16px;
+      padding: 40px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Game Hub Collection</h1>
+<h6>a hub for ported games that are websites but can be added to home screen and act as native apps.</h6>
+  <div id="games-grid">
+    <p class="status-msg">Loading games...</p>
+  </div>
+
+  <script>
+    // ناوی ئاکاونت و ریپۆزیتۆرییەکەی خۆت لە GitHub لێرە بنووسە
+    const GITHUB_USER = 'XZT-01';
+    const REPO_NAME = 'Game-Hub-Collection';
+
+    // ئەو فۆڵدەرانەی ناتەوێت وەک یاری دەربکەون
+    const IGNORE_FOLDERS = ['.git', '.github', 'assets', 'css', 'js'];
+
+    async function loadGames() {
+      const grid = document.getElementById('games-grid');
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/contents/`);
+        if (!res.ok) throw new Error('Failed to fetch repository contents');
+        const items = await res.json();
+
+        grid.innerHTML = '';
+
+        const folders = items.filter(item => item.type === 'dir' && !IGNORE_FOLDERS.includes(item.name));
+
+        if (folders.length === 0) {
+          grid.innerHTML = '<p class="status-msg">No games found yet.</p>';
+          return;
+        }
+
+        folders.forEach(folder => {
+          const name = folder.name;
+          const card = document.createElement('a');
+          card.className = 'game-card';
+          card.href = `./${name}/index.html`;
+
+          card.innerHTML = `
+            <img src="./${name}/icon.png" alt="${name}" onerror="this.src='https://via.placeholder.com/90?text=GAME'">
+            <span>${name}</span>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        grid.innerHTML = '<p class="status-msg">Error loading games. Check repo name or make sure it is Public.</p>';
+        console.error(err);
+      }
+    }
+
+    loadGames();
+  </script>
+
+</body>
+</html>
