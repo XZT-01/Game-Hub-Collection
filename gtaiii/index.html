@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <!-- PWA setup for iOS (without Safari bar) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GTA 3">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  
+  <title>GTA 3</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      position: fixed;
+      top: 0;
+      left: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      display: block;
+    }
+
+    /* Rotate device overlay */
+    #rotate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: #0a0a0a;
+      color: #ffffff;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .phone-icon {
+      width: 50px;
+      height: 80px;
+      border: 3px solid #ffffff;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      animation: rotatePhone 2s infinite ease-in-out;
+    }
+
+    @keyframes rotatePhone {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-90deg); }
+    }
+
+    #rotate-overlay p {
+      font-size: 18px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    /* Show only in portrait mode */
+    @media screen and (orientation: portrait) {
+      #rotate-overlay {
+        display: flex;
+      }
+      iframe {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Rotate prompt -->
+  <div id="rotate-overlay">
+    <div class="phone-icon"></div>
+    <p>Please rotate your phone to landscape to play the game</p>
+  </div>
+
+  <!-- Game -->
+  <iframe 
+    src="https://iii.quenq.com" 
+    allow="accelerometer; autoplay; bluetooth; camera; clipboard-read; clipboard-write; cross-origin-isolated; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; local-fonts; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; window-management; xr-spatial-tracking; keyboard-map" 
+    allowfullscreen="true">
+  </iframe>
+
+</body>
+</html>
