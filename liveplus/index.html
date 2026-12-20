@@ -38,15 +38,156 @@
       border: none;
       display: block;
     }
+
+‎    /* دوگمە بچووکە جوڵاوەکەی ڕیفرێش */
+    #refresh-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(20, 20, 20, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    #refresh-btn:active {
+      background: rgba(40, 40, 40, 0.85);
+      cursor: grabbing;
+    }
+
+    #refresh-btn svg {
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+‎    /* جوڵەی خولانەوە لە کاتی ڕیفرێشکردن */
+    .spinning svg {
+      animation: spin 0.5s linear;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
 
   <iframe 
+    id="game-frame"
     src="https://oneperson.store/web" 
     allow="autoplay; clipboard-read; clipboard-write; fullscreen; screen-wake-lock; web-share" 
     allowfullscreen="true">
   </iframe>
+
+‎  <!-- دوگمەی ڕیفرێش -->
+  <div id="refresh-btn" title="Refresh">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+      <path d="M21 3v5h-5"/>
+    </svg>
+  </div>
+
+  <script>
+    const btn = document.getElementById('refresh-btn');
+    const frame = document.getElementById('game-frame');
+
+    let isDragging = false;
+    let hasMoved = false;
+    let startX = 0, startY = 0;
+    let initialLeft = 0, initialTop = 0;
+
+    function onStart(clientX, clientY) {
+      isDragging = true;
+      hasMoved = false;
+      const rect = btn.getBoundingClientRect();
+      startX = clientX;
+      startY = clientY;
+      initialLeft = rect.left;
+      initialTop = rect.top;
+      btn.style.right = 'auto';
+      btn.style.bottom = 'auto';
+      btn.style.left = `${initialLeft}px`;
+      btn.style.top = `${initialTop}px`;
+    }
+
+    function onMove(clientX, clientY) {
+      if (!isDragging) return;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        hasMoved = true;
+      }
+
+      if (hasMoved) {
+        let newLeft = initialLeft + dx;
+        let newTop = initialTop + dy;
+
+‎        // ڕێگریکردن لە چوونە دەرەوەی دوگمەکە لە شاشەکە
+        const maxLeft = window.innerWidth - btn.offsetWidth - 4;
+        const maxTop = window.innerHeight - btn.offsetHeight - 4;
+        newLeft = Math.max(4, Math.min(newLeft, maxLeft));
+        newTop = Math.max(4, Math.min(newTop, maxTop));
+
+        btn.style.left = `${newLeft}px`;
+        btn.style.top = `${newTop}px`;
+      }
+    }
+
+    function onEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+
+‎      // ئەگەر تەنیا کلیک بوو (ڕاکێشان نەبوو) ڕیفرێش بکە
+      if (!hasMoved) {
+        btn.classList.remove('spinning');
+        void btn.offsetWidth;
+        btn.classList.add('spinning');
+        frame.src = frame.src;
+      }
+    }
+
+‎    // بۆ مۆبایل (Touch)
+    btn.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      onStart(t.clientX, t.clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      const t = e.touches[0];
+      onMove(t.clientX, t.clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchend', onEnd);
+
+‎    // بۆ کۆمپیوتەر (Mouse)
+    btn.addEventListener('mousedown', (e) => {
+      onStart(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      onMove(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('mouseup', onEnd);
+  </script>
 
 </body>
 </html>
