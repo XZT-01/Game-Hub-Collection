@@ -2,7 +2,7 @@
   "name": "pool Live Plus",
   "short_name": "Live Plus",
   "description": "OnePerson Web Store",
-  "start_url": "/",
+  "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",
